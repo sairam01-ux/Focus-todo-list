@@ -212,7 +212,3 @@ If `py` does not work, try `python serve.py`. If port `5173` is busy, change `PO
 Because this is a static site, it works perfectly on GitHub Pages.
 
 ---
-
-## License
-
-MIT. Replace `Your Name` in `LICENSE` with your name before publishing.
