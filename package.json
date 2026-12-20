@@ -1,0 +1,18 @@
+{
+  "name": "focus-todo-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A professional, dependency-free to-do list for a developer portfolio.",
+  "scripts": {
+    "start": "py serve.py",
+    "dev": "py serve.py"
+  },
+  "keywords": [
+    "todo",
+    "portfolio",
+    "vanilla-js",
+    "html",
+    "css"
+  ],
+  "license": "MIT"
+}

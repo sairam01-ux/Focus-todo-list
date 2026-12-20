@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="description" content="A polished, persistent to-do list built for a developer portfolio." />
+  <title>My To-Do List</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-name">Focus</span>
+      </div>
+      <h1>My To-Do List</h1>
+      <p class="subtitle">Small steps, finished daily.</p>
+    </header>
+
+    <form class="add-task" id="taskForm" autocomplete="off">
+      <label class="sr-only" for="taskInput">New task</label>
+      <input id="taskInput" type="text" placeholder="Enter a task..." maxlength="120" required />
+      <button id="addButton" type="submit">
+        Add <span aria-hidden="true">+</span>
+      </button>
+    </form>
+
+    <div class="progress-wrap">
+      <div
+        id="progressTrack"
+        class="progress-track"
+        role="progressbar"
+        aria-label="Completion progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <span id="progressBar" class="progress-bar"></span>
+      </div>
+    </div>
+
+    <section class="toolbar" aria-label="Task controls">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+          All <span class="filter-count" data-count="all">0</span>
+        </button>
+        <button class="filter" type="button" data-filter="active" aria-pressed="false">
+          Active <span class="filter-count" data-count="active">0</span>
+        </button>
+        <button class="filter" type="button" data-filter="completed" aria-pressed="false">
+          Done <span class="filter-count" data-count="completed">0</span>
+        </button>
+      </div>
+
+      <button id="clearCompleted" class="clear-button" type="button" disabled>
+        Clear completed
+      </button>
+    </section>
+
+    <div class="list-wrap">
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p id="emptyTitle" class="empty-title">Nothing here yet</p>
+        <p id="emptyHint" class="empty-hint">Add your first task above to get started.</p>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <span id="summary">No tasks yet</span>
+      <span class="hint">Press <kbd>/</kbd> to add a task</span>
+    </footer>
+
+    <section class="rank-panel" id="rankPanel" aria-labelledby="rankHeading">
+      <div class="rank-head">
+        <div class="rank-badge" id="rankBadge" aria-hidden="true">○</div>
+        <div class="rank-title">
+          <p class="rank-eyebrow">Weekly rank</p>
+          <h2 id="rankHeading">Unranked</h2>
+        </div>
+        <span class="rank-points" id="rankPoints">0 pts</span>
+      </div>
+
+      <p id="rankNotice" class="rank-notice" hidden></p>
+
+      <div class="rank-progress" aria-hidden="true">
+        <span id="rankProgressBar"></span>
+      </div>
+      <p id="rankNext" class="rank-next">Earn 30 pts to reach Bronze</p>
+
+      <div class="rank-stats">
+        <div><strong id="weekTasks">0</strong><span>tasks done</span></div>
+        <div><strong id="weekDays">0</strong><span>days active</span></div>
+        <div><strong id="weekLeft">7</strong><span>days left</span></div>
+        <div><strong id="bestRank">--</strong><span>best rank</span></div>
+      </div>
+
+      <button
+        id="rankToggle"
+        class="rank-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="rankDetails"
+      >
+        Weekly report &amp; rewards <span aria-hidden="true">⌄</span>
+      </button>
+
+      <div id="rankDetails" class="rank-details" hidden>
+        <h3 class="rank-subtitle">Rewards</h3>
+        <div id="rewards" class="rewards"></div>
+
+        <h3 class="rank-subtitle">Week history</h3>
+        <ul id="weekHistory" class="week-history"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMessage" class="toast-message">Task deleted</span>
+    <button id="undoButton" class="toast-button" type="button">Undo</button>
+    <button id="dismissToast" class="toast-dismiss" type="button" aria-label="Dismiss">×</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
